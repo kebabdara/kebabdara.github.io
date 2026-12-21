@@ -117,6 +117,7 @@
       if (!x) x = buat(u, k);
       pakai(k, u);
       Object.keys(POOL).forEach(function (q) { var fr = POOL[q].fr; fr.classList.toggle('aktif', q === k); if (q !== k) fr.classList.remove('siap'); });
+      if (aktif && aktif !== x.fr) kirim(aktif, { kd: 'sembunyi' });   // v134: bingkai lama berhenti memperbarui data
       aktif = x.fr; x.t = Date.now();
       if (x.fr.dataset.siap) { x.fr.classList.add('siap'); kirim(x.fr, { kd: 'tampil' }); if (tabBaru !== null) kirim(x.fr, { kd: 'tab', tab: tabBaru }); }
       var urut = Object.keys(POOL).filter(function (q) { return q !== 'menu' && q !== k; }).sort(function (a, b) { return POOL[a].t - POOL[b].t; });
