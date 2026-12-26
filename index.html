@@ -136,6 +136,10 @@
       if (d.kd === 'halo' && asal && POOL[asal]) { var hf = POOL[asal].fr; hf.dataset.halo = '1'; if (hf._jadi) hf._jadi(); else { hf.dataset.siap = '1'; siapPertama = true; if (hf === aktif) hf.classList.add('siap'); } }
       if (d.kd === 'halo' && asal && POOL[asal].fr === aktif) kirim(aktif, { kd: 'tampil' });
       if (d.kd === 'nav' && /^https:\/\/script\.google\.com\/macros\//.test(d.url)) tampil(d.url);
+      // v150: server sudah versi baru → muat ulang semua halaman (sekali per versi), halaman yang sedang dibuka tetap yang sama
+      if (d.kd === 'versiBaru' && d.ver && d.ver !== window.__kdVerMuat) { window.__kdVerMuat = d.ver;
+        var ulAktif = null; for (var qv in POOL) if (POOL[qv].fr === aktif) ulAktif = POOL[qv].url;
+        Object.keys(POOL).forEach(hapus); aktif = null; tampil(ulAktif || APP); }
       if (d.kd === 'kotor' && asal && POOL[asal]) POOL[asal].kotor = true;
       if (d.kd === 'tabGagal' && asal && POOL[asal]) { var ul = POOL[asal].url, ak = POOL[asal].fr === aktif; hapus(asal); if (ak) tampil(ul); }   // tab tidak ada → muat ulang cara lama           // form baru saja dikirim → lain kali dimuat bersih
       if (d.kd === 'keluar') Object.keys(POOL).forEach(function (q) { if (q !== asal) hapus(q); });   // logout → tutup semua halaman lain
